@@ -1,0 +1,8 @@
+category_id,category_name,is_active
+electrician,Electrician,1
+plumber,Plumber,1
+ac_technician,AC Technician,1
+motor_mechanic,Motor Mechanic,1
+carpenter,Carpenter,1
+painter,Painter,1
+general_technician,General Technician,1

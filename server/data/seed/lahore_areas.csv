@@ -1,0 +1,16 @@
+area_id,area_name,latitude,longitude,neighbor_area_ids,is_active
+gulberg,Gulberg,31.5204,74.3587,model_town|garden_town|johar_town|cantt,1
+model_town,Model Town,31.4826,74.3260,gulberg|garden_town|township|faisal_town,1
+garden_town,Garden Town,31.5030,74.3300,gulberg|model_town|faisal_town|johar_town,1
+johar_town,Johar Town,31.4697,74.2728,gulberg|garden_town|faisal_town|wapda_town,1
+faisal_town,Faisal Town,31.4909,74.3040,model_town|garden_town|johar_town|township,1
+township,Township,31.4512,74.2940,model_town|faisal_town|wapda_town,1
+wapda_town,Wapda Town,31.4370,74.2670,johar_town|township|dha,1
+dha,DHA,31.4690,74.3850,wapda_town|cantt|gulberg,1
+cantt,Lahore Cantt,31.5497,74.3667,gulberg|dha|mall_road,1
+mall_road,Mall Road,31.5560,74.3507,cantt|anarkali|gulberg,1
+anarkali,Anarkali,31.5687,74.3100,mall_road|ichhra|shadman,1
+ichhra,Ichhra,31.5350,74.3160,anarkali|shadman|garden_town,1
+shadman,Shadman,31.5450,74.3320,anarkali|ichhra|gulberg,1
+bahria_town,Bahria Town,31.3680,74.1800,raiwind_road,1
+raiwind_road,Raiwind Road,31.3920,74.2050,bahria_town|johar_town|wapda_town,1
