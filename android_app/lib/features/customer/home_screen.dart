@@ -136,8 +136,40 @@ class _HomeScreenState extends State<HomeScreen> {
                 icon: const Icon(Icons.logout),
               ),
           ],
-          body: ListView(
-            children: [
+          body: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(24),
+                child: SizedBox(
+                  height: 172,
+                  width: double.infinity,
+                  child: Image.asset(
+                    'assets/images/customer-flow.png',
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [AppTheme.navy, AppTheme.teal],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                      ),
+                      alignment: Alignment.center,
+                      child: const Text(
+                        'Apna Mistri',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 25,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
               Container(
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
@@ -215,6 +247,37 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                 ],
               ),
+              const SizedBox(height: 12),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(24),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: 156,
+                  child: Image.asset(
+                    'assets/images/3d-asset-sheet.png',
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [AppTheme.navy, AppTheme.teal],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                      ),
+                      alignment: Alignment.center,
+                      child: const Text(
+                        'Apna Mistri',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 24,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
               if (_loading)
                 const Padding(
                   padding: EdgeInsets.all(22),
@@ -243,6 +306,16 @@ class _HomeScreenState extends State<HomeScreen> {
                   itemBuilder: (context, index) {
                     final category = _categories[index];
                     return Card(
+                      color: Colors.white.withValues(alpha: 0.88),
+                      elevation: 5,
+                      shadowColor: AppTheme.navy.withValues(alpha: 0.10),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(22),
+                        side: BorderSide(
+                          color: AppTheme.teal.withValues(alpha: 0.12),
+                        ),
+                      ),
+                      clipBehavior: Clip.antiAlias,
                       child: InkWell(
                         key: Key('category_${category.categoryId}'),
                         borderRadius: BorderRadius.circular(22),
@@ -252,10 +325,25 @@ class _HomeScreenState extends State<HomeScreen> {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(
-                                _categoryIcon(category.categoryId),
-                                color: AppTheme.teal,
-                                size: 29,
+                              Container(
+                                width: 58,
+                                height: 58,
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    colors: [
+                                      AppTheme.teal.withValues(alpha: 0.16),
+                                      AppTheme.green.withValues(alpha: 0.10),
+                                    ],
+                                    begin: Alignment.topLeft,
+                                    end: Alignment.bottomRight,
+                                  ),
+                                  borderRadius: BorderRadius.circular(19),
+                                ),
+                                child: Icon(
+                                  _categoryIcon(category.categoryId),
+                                  color: AppTheme.teal,
+                                  size: 31,
+                                ),
                               ),
                               const SizedBox(height: 9),
                               Text(
@@ -296,7 +384,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
               ),
-            ],
+              ],
+            ),
           ),
         );
       },

@@ -80,6 +80,36 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
           body: ListView(
             children: [
               const SizedBox(height: 8),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(24),
+                child: SizedBox(
+                  height: 172,
+                  width: double.infinity,
+                  child: Image.asset(
+                    'assets/images/worker-flow.png',
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [AppTheme.navy, AppTheme.teal],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                      ),
+                      alignment: Alignment.center,
+                      child: const Text(
+                        'Apna Mistri',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 25,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 18),
               Text(
                 'Assalam-o-Alaikum${widget.controller.name == null ? '' : ', ${widget.controller.name}'}',
                 key: const Key('worker_greeting'),
@@ -96,6 +126,12 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               ),
               const SizedBox(height: 20),
               Card(
+                color: Colors.white.withValues(alpha: 0.88),
+                elevation: 5,
+                shadowColor: AppTheme.navy.withValues(alpha: 0.10),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(22),
+                ),
                 child: ListTile(
                   key: const Key('worker_bookings_entry'),
                   leading: const CircleAvatar(
@@ -116,6 +152,12 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               ),
               const SizedBox(height: 14),
               Card(
+                color: Colors.white.withValues(alpha: 0.84),
+                elevation: 5,
+                shadowColor: AppTheme.navy.withValues(alpha: 0.10),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(22),
+                ),
                 child: Padding(
                   padding: const EdgeInsets.all(20),
                   child: Row(
@@ -179,6 +221,12 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               ],
               const SizedBox(height: 16),
               Card(
+                color: Colors.white.withValues(alpha: 0.90),
+                elevation: 6,
+                shadowColor: AppTheme.navy.withValues(alpha: 0.12),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(22),
+                ),
                 child: Padding(
                   padding: const EdgeInsets.all(22),
                   child: Column(
