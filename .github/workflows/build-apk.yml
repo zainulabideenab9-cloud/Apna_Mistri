@@ -31,6 +31,10 @@ jobs:
         with:
           gradle-version: "8.14"
 
+      - name: Create local.properties
+        working-directory: android_app/android
+        run: echo "flutter.sdk=${{ env.FLUTTER_ROOT }}" > local.properties
+
       - name: Generate Gradle wrapper
         working-directory: android_app/android
         run: gradle wrapper --gradle-version 8.14
