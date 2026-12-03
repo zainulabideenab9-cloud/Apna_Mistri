@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apna Mistri | Admin Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">AM</div>
+    <div>
+      <p class="eyebrow">APNA MISTRI</p>
+      <h1>Admin Dashboard</h1>
+    </div>
+    <button id="logoutButton" class="button button-quiet hidden" type="button">Log out</button>
+  </header>
+
+  <main class="page-shell">
+    <section id="loginPanel" class="panel login-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SECURE ADMIN ACCESS</p>
+          <h2>Sign in</h2>
+          <p class="muted">Use an administrator account to manage the platform.</p>
+        </div>
+      </div>
+      <form id="loginForm" class="form-grid">
+        <label>Phone number
+          <input id="phoneInput" name="phone" autocomplete="username" required>
+        </label>
+        <label>Password
+          <input id="passwordInput" name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="button button-primary" type="submit">Sign in as administrator</button>
+        <p id="loginMessage" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section id="dashboardPanel" class="hidden">
+      <div class="welcome-row">
+        <div>
+          <p class="eyebrow">OVERVIEW</p>
+          <h2>Platform activity</h2>
+          <p class="muted">Review worker verification, complaints and weekly activity.</p>
+        </div>
+        <button id="refreshButton" class="button button-secondary" type="button">Refresh dashboard</button>
+      </div>
+
+      <section class="summary-grid" id="summaryCards" aria-live="polite">
+        <article class="summary-card"><span>Dashboard</span><strong>Loading…</strong></article>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">WORKER VERIFICATION</p><h2>Workers</h2></div>
+          <label class="inline-filter">Status
+            <select id="workerStatusFilter">
+              <option value="">All</option>
+              <option>Pending</option>
+              <option>Approved</option>
+              <option>Rejected</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Worker</th><th>Category</th><th>Area</th><th>CNIC</th><th>Status</th><th>Trust</th><th>Action</th></tr></thead>
+            <tbody id="workersBody"><tr><td colspan="7">Sign in to load workers.</td></tr></tbody>
+          </table>
+        </div>
+        <p id="workersMessage" class="message"></p>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">CUSTOMER SUPPORT</p><h2>Complaints</h2></div>
+          <label class="inline-filter">Status
+            <select id="complaintStatusFilter">
+              <option value="">All</option><option>Open</option><option>UnderReview</option><option>Resolved</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Complaint</th><th>Booking</th><th>Description</th><th>Status</th><th>Resolve</th></tr></thead>
+            <tbody id="complaintsBody"><tr><td colspan="5">No complaints loaded.</td></tr></tbody>
+          </table>
+        </div>
+        <p id="complaintsMessage" class="message"></p>
+      </section>
+
+      <section class="two-column">
+        <section class="panel">
+          <div class="section-heading"><div><p class="eyebrow">REPORTING</p><h2>Weekly summary</h2></div></div>
+          <button id="weeklyButton" class="button button-secondary" type="button">Load weekly summary</button>
+          <pre id="weeklyOutput" class="json-output">No report loaded.</pre>
+        </section>
+        <section class="panel">
+          <div class="section-heading"><div><p class="eyebrow">PRICING MODEL</p><h2>Retrain model</h2></div></div>
+          <p class="muted">Runs the backend model-training action. The backend decides whether enough eligible survey data is available.</p>
+          <button id="retrainButton" class="button button-primary" type="button">Retrain price model</button>
+          <p id="retrainMessage" class="message"></p>
+        </section>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">AUDIT TRAIL</p><h2>Recent events</h2></div>
+          <button id="eventsButton" class="button button-secondary" type="button">Load events</button>
+        </div>
+        <pre id="eventsOutput" class="json-output">No events loaded.</pre>
+      </section>
+      <p id="globalMessage" class="message" role="status"></p>
+    </section>
+  </main>
+  <footer>Apna Mistri · Local administrator interface</footer>
+</body>
+</html>
