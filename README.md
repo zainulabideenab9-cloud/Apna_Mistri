@@ -1,4 +1,17 @@
-# Apna Mistri
+<h1 align="center">Apna Mistri</h1>
+
+<p align="center">Trusted Lahore home services, transparent estimates, and accountable bookings.</p>
+
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Flutter-3.38.5-02569B?logo=flutter&logoColor=white" alt="Flutter" />
+  <img src="https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white" alt="Dart" />
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/SQLite-database-003B57?logo=sqlite&logoColor=white" alt="SQLite" />
+  <a href="https://github.com/zainulabideenab9-cloud/Apna_Mistri/actions/workflows/build-apk.yml">
+    <img src="https://github.com/zainulabideenab9-cloud/Apna_Mistri/actions/workflows/build-apk.yml/badge.svg" alt="GitHub Actions build status" />
+  </a>
+</p>
 
 **Apna Mistri** is an Android-first, location-based home-services marketplace for Lahore, Pakistan. It connects customers with verified service workers for electrician, plumber, AC technician, motor mechanic, carpenter, painter and general technician services.
 
@@ -6,13 +19,25 @@ The project includes two Android app experiences built from one shared Flutter/D
 
 ## App Preview
 
-Customer home and booking flow:
+Customer home page and booking flow:
 
-![Apna Mistri customer home](android_app/assets/images/customer-flow.png)
+![Apna Mistri home page](android_app/assets/images/customer-flow.png)
 
-Worker home (Roman Urdu):
+Worker home in Roman Urdu:
 
 ![Apna Mistri worker home](android_app/assets/images/worker-flow.png)
+
+## Features
+
+| Feature | Description |
+|---|---|
+| Verified workers | Discover approved service workers in the same or configured adjacent Lahore areas. |
+| Fair-price estimate | View PKR price ranges estimated from the pricing model and available survey data. |
+| Trust score | Review worker trust scores based on ratings, completed jobs and upheld complaints. |
+| Booking lifecycle | Create, accept, decline, start, complete and cancel service bookings. |
+| Roman Urdu worker app | Worker onboarding, verification status, availability and booking actions in Roman Urdu. |
+| Admin dashboard | Verify workers, resolve complaints, manage areas/categories, retrain pricing and review reports. |
+| Event audit log | Record key backend events for operational auditing and troubleshooting. |
 
 ## 1. Project interfaces
 
@@ -56,6 +81,10 @@ Google Stitch is the **primary UI design tool** for the customer and worker Andr
 Do not replace the SRS backend with REST, Firebase or another backend platform. A narrowly scoped WebSocket-to-TCP bridge may be required for a normal browser-based admin dashboard because browser JavaScript cannot open arbitrary raw TCP sockets. The bridge must forward messages to the same Python TCP server; business logic remains in Python.
 
 ## 4. Repository structure
+
+<details>
+<summary>Show repository structure</summary>
+
 
 ```text
 apna-mistri/
@@ -136,6 +165,8 @@ apna-mistri/
     │   └── survey_rates_template.csv
     └── test_clients/
 ```
+
+</details>
 
 ## 5. Prerequisites
 
@@ -259,6 +290,10 @@ Collect/prepare observations for all seven categories. Label synthetic developme
 
 ## 8. TCP NDJSON protocol
 
+<details>
+<summary>Show wire protocol details</summary>
+
+
 Every request and response is one UTF-8 JSON object terminated by newline (`\\n`). TCP is a byte stream: clients must buffer bytes until a complete newline-delimited message is received.
 
 Example request:
@@ -281,6 +316,8 @@ Protocol requirements:
 - Define authenticated server-push events for availability updates.
 - Reconnect and request a fresh state snapshot after disconnect.
 - Define every action and event in `docs/protocol.md`.
+
+</details>
 
 ## 9. SQLite database
 
