@@ -1,0 +1,285 @@
+import 'package:flutter/material.dart';
+
+import '../../core/network/api_client.dart';
+import '../../shared/theme/app_theme.dart';
+import '../../shared/widgets/app_scaffold.dart';
+import '../auth/auth_controller.dart';
+import 'area_selection_screen.dart';
+import 'models.dart';
+
+/// Customer landing page with backend categories and the current area choice.
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({
+    required this.controller,
+    required this.apiClient,
+    this.onSignOut,
+    super.key,
+  });
+
+  final AuthController controller;
+  final ApiClient apiClient;
+  final VoidCallback? onSignOut;
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  List<ServiceCategory> _categories = fallbackCategories;
+  bool _loading = true;
+  String? _categoryError;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCategories();
+  }
+
+  Future<void> _loadCategories() async {
+    setState(() {
+      _loading = true;
+      _categoryError = null;
+    });
+    try {
+      final result = await widget.apiClient.listCategories();
+      if (result is! List) throw const FormatException('Invalid categories response.');
+      final categories = result
+          .whereType<Map>()
+          .map((item) => ServiceCategory.fromJson(
+                item.map<String, Object?>(
+                  (key, value) => MapEntry(key.toString(), value),
+                ),
+              ))
+          .where((category) => category.isActive)
+          .toList();
+      if (!mounted) return;
+      setState(() {
+        _categories = categories.isEmpty ? fallbackCategories : categories;
+        _loading = false;
+      });
+    } on ApiException catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _categories = fallbackCategories;
+        _categoryError = error.message;
+        _loading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _categories = fallbackCategories;
+        _categoryError = 'Categories could not be loaded. Showing available services.';
+        _loading = false;
+      });
+    }
+  }
+
+  Future<void> _openAreaPicker() async {
+    await Navigator.of(context).push<ServiceArea>(
+      MaterialPageRoute(
+        builder: (_) => AreaSelectionScreen(
+          apiClient: widget.apiClient,
+          controller: widget.controller,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: widget.controller,
+      builder: (context, _) {
+        final name = widget.controller.customerName ?? 'Customer';
+        final areaName = widget.controller.selectedAreaName;
+        return AppScaffold(
+          title: 'Apna Mistri',
+          actions: [
+            if (widget.onSignOut != null)
+              IconButton(
+                tooltip: 'Sign out',
+                onPressed: widget.onSignOut,
+                icon: const Icon(Icons.logout),
+              ),
+          ],
+          body: ListView(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(22),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [AppTheme.navy, AppTheme.teal],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(26),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Assalam-o-Alaikum, $name',
+                      key: const Key('customer_greeting'),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 22,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Ghar ke kaam, ab asaan.',
+                      style: TextStyle(color: Colors.white70, height: 1.4),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 18),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: ActionChip(
+                  key: const Key('selected_area_chip'),
+                  avatar: const Icon(Icons.location_on, color: AppTheme.teal),
+                  label: Text(areaName ?? 'Select your area'),
+                  onPressed: _openAreaPicker,
+                ),
+              ),
+              if (areaName == null) ...[
+                const SizedBox(height: 4),
+                const Text(
+                  'Please select your area to find nearby service professionals.',
+                  key: Key('area_prompt'),
+                  style: TextStyle(color: AppTheme.muted),
+                ),
+              ],
+              const SizedBox(height: 18),
+              const TextField(
+                enabled: false,
+                decoration: InputDecoration(
+                  hintText: 'Search for a service (coming soon)',
+                  prefixIcon: Icon(Icons.search),
+                ),
+              ),
+              const SizedBox(height: 24),
+              Row(
+                children: [
+                  const Expanded(
+                    child: Text(
+                      'Services',
+                      style: TextStyle(
+                        color: AppTheme.navy,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                  if (!_loading)
+                    IconButton(
+                      tooltip: 'Retry categories',
+                      onPressed: _loadCategories,
+                      icon: const Icon(Icons.refresh),
+                    ),
+                ],
+              ),
+              if (_loading)
+                const Padding(
+                  padding: EdgeInsets.all(22),
+                  child: Center(child: CircularProgressIndicator()),
+                )
+              else ...[
+                if (_categoryError != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Text(
+                      '$_categoryError  Retry to refresh.',
+                      style: const TextStyle(color: AppTheme.muted),
+                    ),
+                  ),
+                GridView.builder(
+                  key: const Key('category_grid'),
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: _categories.length,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                    childAspectRatio: 1.45,
+                  ),
+                  itemBuilder: (context, index) {
+                    final category = _categories[index];
+                    return Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(14),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              _categoryIcon(category.categoryId),
+                              color: AppTheme.teal,
+                              size: 29,
+                            ),
+                            const SizedBox(height: 9),
+                            Text(
+                              category.categoryName,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                color: AppTheme.navy,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ],
+              const SizedBox(height: 22),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.verified_user,
+                          color: AppTheme.teal, size: 30),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          'Trust score aur fair-price range ke saath behtar faisla karein.',
+                          style: TextStyle(
+                            color: AppTheme.navy.withOpacity(0.85),
+                            height: 1.4,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+IconData _categoryIcon(String categoryId) {
+  switch (categoryId) {
+    case 'electrician':
+      return Icons.electrical_services;
+    case 'plumber':
+      return Icons.plumbing;
+    case 'ac_technician':
+      return Icons.ac_unit;
+    case 'motor_mechanic':
+      return Icons.car_repair;
+    case 'carpenter':
+      return Icons.handyman;
+    case 'painter':
+      return Icons.format_paint;
+    default:
+      return Icons.home_repair_service;
+  }
+}

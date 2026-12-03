@@ -9,7 +9,7 @@ class AppConfig {
 
   /// Android emulator loopback address for the development host machine.
   static const String defaultHost = '10.0.2.2';
-  static const int defaultPort = 8765;
+  static const int defaultPort = 5050;
 
   final String host;
   final int port;
