@@ -4,6 +4,16 @@
 
 The project includes two Android app experiences built from one shared Flutter/Dart codebase, an administrator web dashboard and a central Python TCP socket backend.
 
+## App Preview
+
+Customer home and booking flow:
+
+![Apna Mistri customer home](android_app/assets/images/customer-flow.png)
+
+Worker home (Roman Urdu):
+
+![Apna Mistri worker home](android_app/assets/images/worker-flow.png)
+
 ## 1. Project interfaces
 
 | Role | Platform | Main features |
