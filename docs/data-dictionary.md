@@ -55,3 +55,37 @@ The pricing feature vector contains seven category indicators plus latitude
 and longitude. Training requires at least 35 usable positive-price observations
 and coverage of all seven categories. Synthetic rows can support development
 and pipeline testing but must not be represented as collected market evidence.
+
+
+## `lahore_areas_sources.csv`
+
+This optional provenance file audits the coordinates in `lahore_areas.csv`.
+When present, it must contain exactly these columns:
+
+| Column | Type | Required | Meaning |
+|---|---|---:|---|
+| `area_id` | text/FK | Yes | Area ID; source coverage must match all area IDs exactly |
+| `area_name` | text | Yes | Matching area display name |
+| `latitude` | decimal | Yes | Source-recorded latitude; must match the seed area within 0.002 degrees |
+| `longitude` | decimal | Yes | Source-recorded longitude; must match the seed area within 0.002 degrees |
+| `source_name` | text | Yes | Geodata source label |
+| `source_url` | URL | Yes | Non-empty HTTP or HTTPS source link |
+| `source_type` | text | Yes | Non-empty provenance type, e.g. `authoritative_geodata` |
+| `verification_status` | enum | Yes | `verified_centroid` or `representative_point` |
+| `notes` | text | Yes | Coordinate interpretation and verification note |
+
+The supplied Lahore area coordinate references use Mapcarta, which presents
+OpenStreetMap, GeoNames and Wikidata geodata. These are geodata sources, not
+Government of Pakistan official boundary datasets. Mall Road and Raiwind Road
+are roads and therefore use `representative_point`, not `verified_centroid`.
+Area neighbor lists are operational adjacency used for search expansion; they
+are not official administrative boundaries.
+
+## Data-authenticity gate
+
+Unverified coordinates or prices must not be presented as verified. Run the
+seed validator and retain the area-source audit before making final coordinate
+claims. Real pricing claims and model-performance claims based on market data
+require `source_type=survey` observations collected from actual quotes with
+provenance notes. `synthetic_dev` rows are development examples only and must
+never be represented as real market survey results.

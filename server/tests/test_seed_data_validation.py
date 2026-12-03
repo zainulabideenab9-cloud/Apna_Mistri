@@ -97,7 +97,7 @@ def test_valid_seed_directory_passes(tmp_path):
     seed = _build_seed_dir(tmp_path / "seed", survey=True)
     report = validate_seed_directory(seed)
     assert report["ok"], report["errors"]
-    assert report["counts"] == {"categories": 7, "areas": 7, "survey_rows": 7}
+    assert report["counts"] == {"categories": 7, "areas": 7, "survey_rows": 7, "area_sources": 0}
 
 
 def test_missing_category_file_fails(tmp_path):
@@ -194,3 +194,86 @@ def test_seed_database_inserts_and_replaces_synthetic_rows(tmp_path):
         conn.close()
     assert rows["count"] == 7
     assert rows["minimum"] == 2100
+
+
+SOURCE_HEADER = [
+    "area_id", "area_name", "latitude", "longitude", "source_name",
+    "source_url", "source_type", "verification_status", "notes",
+]
+
+
+def _source_rows(area_rows):
+    return [
+        {
+            "area_id": row["area_id"],
+            "area_name": row["area_name"],
+            "latitude": row["latitude"],
+            "longitude": row["longitude"],
+            "source_name": "Mapcarta (OpenStreetMap/GeoNames/Wikidata)",
+            "source_url": f"https://mapcarta.com/{index + 1000}",
+            "source_type": "authoritative_geodata",
+            "verification_status": "verified_centroid",
+            "notes": "Representative area centroid checked 2026-12-03",
+        }
+        for index, row in enumerate(area_rows)
+    ]
+
+
+def _write_sources(seed: Path, rows):
+    _write_csv(seed / "lahore_areas_sources.csv", SOURCE_HEADER, rows)
+
+
+def test_valid_area_source_audit_passes_and_counts_sources(tmp_path):
+    seed = _build_seed_dir(tmp_path / "seed")
+    _write_sources(seed, _source_rows(_areas()))
+    report = validate_seed_directory(seed)
+    assert report["ok"], report["errors"]
+    assert report["counts"]["area_sources"] == len(_areas())
+
+
+def test_missing_area_source_audit_warns_but_does_not_fail(tmp_path):
+    seed = _build_seed_dir(tmp_path / "seed")
+    report = validate_seed_directory(seed)
+    assert report["ok"], report["errors"]
+    assert report["counts"]["area_sources"] == 0
+    assert any(
+        warning == "lahore_areas_sources.csv not present; area coordinates are not source-audited"
+        for warning in report["warnings"]
+    )
+
+
+def test_source_coordinate_mismatch_fails(tmp_path):
+    seed = _build_seed_dir(tmp_path / "seed")
+    rows = _source_rows(_areas())
+    rows[0]["latitude"] = 31.9
+    _write_sources(seed, rows)
+    report = validate_seed_directory(seed)
+    assert not report["ok"]
+    assert any("does not match" in error for error in report["errors"])
+
+
+def test_source_coverage_missing_area_fails(tmp_path):
+    seed = _build_seed_dir(tmp_path / "seed")
+    _write_sources(seed, _source_rows(_areas())[:-1])
+    report = validate_seed_directory(seed)
+    assert not report["ok"]
+    assert any("source coverage must exactly match" in error for error in report["errors"])
+
+
+def test_invalid_source_verification_status_fails(tmp_path):
+    seed = _build_seed_dir(tmp_path / "seed")
+    rows = _source_rows(_areas())
+    rows[0]["verification_status"] = "official_boundary"
+    _write_sources(seed, rows)
+    report = validate_seed_directory(seed)
+    assert not report["ok"]
+    assert any("invalid verification_status" in error for error in report["errors"])
+
+
+def test_real_seed_directory_validates_when_available():
+    real_seed = Path(__file__).resolve().parents[1] / "data" / "seed"
+    required = ("job_categories.csv", "lahore_areas.csv")
+    if not all((real_seed / name).is_file() for name in required):
+        pytest.skip("Repository seed CSV files are not present in this checkout.")
+    report = validate_seed_directory(real_seed)
+    assert report["ok"], report["errors"]

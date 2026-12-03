@@ -29,6 +29,10 @@ SURVEY_REQUIRED = {
     "survey_date", "source_type", "notes",
 }
 SURVEY_ALLOWED = SURVEY_REQUIRED | {"survey_id"}
+AREA_SOURCE_HEADER = {
+    "area_id", "area_name", "latitude", "longitude", "source_name",
+    "source_url", "source_type", "verification_status", "notes",
+}
 
 
 def _read_csv(path: Path, errors: list[str], required_header: set[str],
@@ -152,6 +156,64 @@ def validate_seed_directory(seed_dir: str | Path) -> dict[str, Any]:
                     f"lahore_areas.csv: area '{area_id}' references unknown neighbor '{neighbor}'."
                 )
 
+    # Optional provenance audit for representative area coordinates.
+    source_path = directory / "lahore_areas_sources.csv"
+    source_rows: list[dict[str, str]] = []
+    if source_path.exists():
+        source_rows = _read_csv(
+            source_path, errors, AREA_SOURCE_HEADER,
+            "lahore_areas_sources.csv"
+        )
+        area_by_id = {row.get("area_id", ""): row for row in areas}
+        source_ids: list[str] = []
+        for index, source_row in enumerate(source_rows, start=2):
+            source_id = source_row.get("area_id", "")
+            source_ids.append(source_id)
+            if not source_id:
+                errors.append(f"lahore_areas_sources.csv row {index}: area_id is required.")
+            if source_id not in area_by_id:
+                errors.append(f"lahore_areas_sources.csv row {index}: unknown area_id '{source_id}'.")
+            else:
+                area_row = area_by_id[source_id]
+                for coordinate in ("latitude", "longitude"):
+                    try:
+                        source_value = float(source_row.get(coordinate, ""))
+                        area_value = float(area_row.get(coordinate, ""))
+                        if abs(source_value - area_value) > 0.002:
+                            errors.append(
+                                f"lahore_areas_sources.csv row {index}: {coordinate} does not match "
+                                f"lahore_areas.csv for area '{source_id}' within 0.002 degrees."
+                            )
+                    except (TypeError, ValueError):
+                        errors.append(
+                            f"lahore_areas_sources.csv row {index}: {coordinate} must be numeric."
+                        )
+            if not source_row.get("source_url", "").startswith(("http://", "https://")):
+                errors.append(f"lahore_areas_sources.csv row {index}: source_url must start with http:// or https://.")
+            if not source_row.get("source_name", ""):
+                errors.append(f"lahore_areas_sources.csv row {index}: source_name is required.")
+            if not source_row.get("source_type", ""):
+                errors.append(f"lahore_areas_sources.csv row {index}: source_type is required.")
+            if source_row.get("verification_status", "") not in {
+                "verified_centroid", "representative_point"
+            }:
+                errors.append(
+                    f"lahore_areas_sources.csv row {index}: invalid verification_status."
+                )
+        if len(source_ids) != len(set(source_ids)):
+            errors.append("lahore_areas_sources.csv: duplicate area_id values.")
+        missing_sources = sorted(set(area_ids) - set(source_ids))
+        extra_sources = sorted(set(source_ids) - set(area_ids))
+        if missing_sources or extra_sources or len(source_ids) != len(area_ids):
+            errors.append(
+                "lahore_areas_sources.csv: source coverage must exactly match area IDs "
+                f"(missing={missing_sources}, extra={extra_sources})."
+            )
+    else:
+        warnings.append(
+            "lahore_areas_sources.csv not present; area coordinates are not source-audited"
+        )
+
     survey_rows: list[dict[str, str]] = []
     survey_path = directory / "survey_rates.csv"
     if survey_path.exists():
@@ -204,5 +266,6 @@ def validate_seed_directory(seed_dir: str | Path) -> dict[str, Any]:
             "categories": len(categories),
             "areas": len(areas),
             "survey_rows": len(survey_rows),
+            "area_sources": len(source_rows),
         },
     }

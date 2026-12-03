@@ -1,0 +1,16 @@
+area_id,area_name,latitude,longitude,source_name,source_url,source_type,verification_status,notes
+gulberg,Gulberg,31.5120,74.3430,Mapcarta (OpenStreetMap/GeoNames/Wikidata),https://mapcarta.com/N2948760205,authoritative_geodata,verified_centroid,Representative area centroid checked 2026-12-03
+model_town,Model Town,31.4836,74.3260,Mapcarta (OpenStreetMap/GeoNames/Wikidata),https://mapcarta.com/14685992,authoritative_geodata,verified_centroid,Representative area centroid checked 2026-12-03
+garden_town,Garden Town,31.5063,74.3257,Mapcarta (OpenStreetMap/GeoNames/Wikidata),https://mapcarta.com/15276058,authoritative_geodata,verified_centroid,New Garden Town representative centroid checked 2026-12-03
+johar_town,Johar Town,31.4649,74.2985,Mapcarta (OpenStreetMap/GeoNames/Wikidata),https://mapcarta.com/26432308,authoritative_geodata,verified_centroid,Representative area centroid checked 2026-12-03
+faisal_town,Faisal Town,31.4763,74.3062,Mapcarta (OpenStreetMap/GeoNames/Wikidata),http://mapcarta.com/W627248241,authoritative_geodata,verified_centroid,Representative area centroid checked 2026-12-03
+township,Township,31.4565,74.3201,Mapcarta (OpenStreetMap/GeoNames/Wikidata),http://mapcarta.com/35415768,authoritative_geodata,verified_centroid,Representative area centroid checked 2026-12-03
+wapda_town,Wapda Town,31.4369,74.2700,Mapcarta (OpenStreetMap/GeoNames/Wikidata),https://mapcarta.com/N304242090,authoritative_geodata,verified_centroid,Representative area centroid checked 2026-12-03
+dha,DHA,31.4803,74.3943,Mapcarta (OpenStreetMap/GeoNames/Wikidata),https://mapcarta.com/W628075065,authoritative_geodata,verified_centroid,Representative area centroid checked 2026-12-03
+cantt,Lahore Cantt,31.5221,74.3790,Mapcarta (OpenStreetMap/GeoNames/Wikidata),https://mapcarta.com/N7116188320,authoritative_geodata,verified_centroid,Representative area centroid checked 2026-12-03
+mall_road,Mall Road,31.5452,74.3495,Mapcarta (OpenStreetMap/GeoNames/Wikidata),https://mapcarta.com/N4503810097,authoritative_geodata,representative_point,Road representative point checked 2026-12-03; not an official boundary centroid
+anarkali,Anarkali,31.5680,74.3074,Mapcarta (OpenStreetMap/GeoNames/Wikidata),https://mapcarta.com/N5862129051,authoritative_geodata,verified_centroid,Representative area centroid checked 2026-12-03
+ichhra,Ichhra,31.5306,74.3190,Mapcarta (OpenStreetMap/GeoNames/Wikidata),https://mapcarta.com/14699110,authoritative_geodata,verified_centroid,Representative area centroid checked 2026-12-03
+shadman,Shadman,31.5402,74.3270,Mapcarta (OpenStreetMap/GeoNames/Wikidata),https://mapcarta.com/26432490,authoritative_geodata,verified_centroid,Representative area centroid checked 2026-12-03
+bahria_town,Bahria Town,31.3814,74.1864,Mapcarta (OpenStreetMap/GeoNames/Wikidata),http://mapcarta.com/N303543852,authoritative_geodata,verified_centroid,Representative area centroid checked 2026-12-03
+raiwind_road,Raiwind Road,31.4621,74.2438,Mapcarta (OpenStreetMap/GeoNames/Wikidata),http://mapcarta.com/N4249836089,authoritative_geodata,representative_point,Road representative point checked 2026-12-03; not an official boundary centroid

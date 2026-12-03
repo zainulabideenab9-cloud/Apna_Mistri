@@ -1,16 +1,16 @@
 area_id,area_name,latitude,longitude,neighbor_area_ids,is_active
-gulberg,Gulberg,31.5204,74.3587,model_town|garden_town|johar_town|cantt,1
-model_town,Model Town,31.4826,74.3260,gulberg|garden_town|township|faisal_town,1
-garden_town,Garden Town,31.5030,74.3300,gulberg|model_town|faisal_town|johar_town,1
-johar_town,Johar Town,31.4697,74.2728,gulberg|garden_town|faisal_town|wapda_town,1
-faisal_town,Faisal Town,31.4909,74.3040,model_town|garden_town|johar_town|township,1
-township,Township,31.4512,74.2940,model_town|faisal_town|wapda_town,1
-wapda_town,Wapda Town,31.4370,74.2670,johar_town|township|dha,1
-dha,DHA,31.4690,74.3850,wapda_town|cantt|gulberg,1
-cantt,Lahore Cantt,31.5497,74.3667,gulberg|dha|mall_road,1
-mall_road,Mall Road,31.5560,74.3507,cantt|anarkali|gulberg,1
-anarkali,Anarkali,31.5687,74.3100,mall_road|ichhra|shadman,1
-ichhra,Ichhra,31.5350,74.3160,anarkali|shadman|garden_town,1
-shadman,Shadman,31.5450,74.3320,anarkali|ichhra|gulberg,1
-bahria_town,Bahria Town,31.3680,74.1800,raiwind_road,1
-raiwind_road,Raiwind Road,31.3920,74.2050,bahria_town|johar_town|wapda_town,1
+gulberg,Gulberg,31.5120,74.3430,model_town|garden_town|johar_town|cantt,1
+model_town,Model Town,31.4836,74.3260,gulberg|garden_town|township|faisal_town,1
+garden_town,Garden Town,31.5063,74.3257,gulberg|model_town|faisal_town|johar_town,1
+johar_town,Johar Town,31.4649,74.2985,gulberg|garden_town|faisal_town|wapda_town,1
+faisal_town,Faisal Town,31.4763,74.3062,model_town|garden_town|johar_town|township,1
+township,Township,31.4565,74.3201,model_town|faisal_town|wapda_town,1
+wapda_town,Wapda Town,31.4369,74.2700,johar_town|township|dha,1
+dha,DHA,31.4803,74.3943,wapda_town|cantt|gulberg,1
+cantt,Lahore Cantt,31.5221,74.3790,gulberg|dha|mall_road,1
+mall_road,Mall Road,31.5452,74.3495,cantt|anarkali|gulberg,1
+anarkali,Anarkali,31.5680,74.3074,mall_road|ichhra|shadman,1
+ichhra,Ichhra,31.5306,74.3190,anarkali|shadman|garden_town,1
+shadman,Shadman,31.5402,74.3270,anarkali|ichhra|gulberg,1
+bahria_town,Bahria Town,31.3814,74.1864,raiwind_road,1
+raiwind_road,Raiwind Road,31.4621,74.2438,bahria_town|johar_town|wapda_town,1
