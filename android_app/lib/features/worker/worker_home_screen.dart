@@ -5,9 +5,10 @@ import 'package:flutter/material.dart';
 import '../../shared/theme/app_theme.dart';
 import '../../shared/widgets/app_scaffold.dart';
 import 'worker_auth_controller.dart';
+import 'worker_booking_controller.dart';
+import 'worker_bookings_screen.dart';
 
-/// Approved worker dashboard. Booking actions are intentionally not included
-/// in this onboarding chunk.
+/// Approved worker dashboard with availability, trust score and booking inbox.
 class WorkerHomeScreen extends StatefulWidget {
   const WorkerHomeScreen({
     required this.controller,
@@ -37,12 +38,26 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
     if (mounted) setState(() => _updatingAvailability = false);
   }
 
+  Future<void> _openBookings() async {
+    final controller = WorkerBookingController(
+      apiClient: widget.controller.apiClient,
+    );
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => WorkerBookingsScreen(
+          controller: controller,
+          apiClient: widget.controller.apiClient,
+        ),
+      ),
+    );
+    controller.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: widget.controller,
       builder: (context, _) {
-        // Defensive guard: pending and rejected workers never see the dashboard.
         if (widget.controller.status != WorkerAuthStatus.approved) {
           return AppScaffold(
             title: 'Apna Mistri Worker',
@@ -79,7 +94,27 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                 'Apne kaam aur availability ko yahan manage karein.',
                 style: TextStyle(color: AppTheme.muted, height: 1.5),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 20),
+              Card(
+                child: ListTile(
+                  key: const Key('worker_bookings_entry'),
+                  leading: const CircleAvatar(
+                    backgroundColor: Color(0xFFE2F4ED),
+                    child: Icon(Icons.assignment, color: AppTheme.teal),
+                  ),
+                  title: const Text(
+                    'Meri Bookings',
+                    style: TextStyle(
+                      color: AppTheme.navy,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  subtitle: const Text('Nayi requests aur jari kaam dekhein'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: _openBookings,
+                ),
+              ),
+              const SizedBox(height: 14),
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(20),

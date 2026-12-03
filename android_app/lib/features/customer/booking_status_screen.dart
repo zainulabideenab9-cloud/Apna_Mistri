@@ -1,20 +1,25 @@
 import 'package:flutter/material.dart';
 
+import '../../core/network/api_client.dart';
 import '../../shared/theme/app_theme.dart';
 import '../../shared/widgets/app_scaffold.dart';
 import 'booking_controller.dart';
 import 'booking_models.dart';
+import 'complaint_screen.dart';
+import 'rating_screen.dart';
 
-/// Booking status and customer-side cancellation controls.
+/// Booking timeline with pending cancellation and completed-booking actions.
 class BookingStatusScreen extends StatefulWidget {
   const BookingStatusScreen({
     required this.controller,
     required this.booking,
+    this.apiClient,
     super.key,
   });
 
   final BookingController controller;
   final CustomerBooking booking;
+  final ApiClient? apiClient;
 
   @override
   State<BookingStatusScreen> createState() => _BookingStatusScreenState();
@@ -66,6 +71,48 @@ class _BookingStatusScreenState extends State<BookingStatusScreen> {
         );
       }
     });
+  }
+
+  Future<void> _openRating() async {
+    final api = widget.apiClient;
+    if (api == null) {
+      _showApiContextMessage();
+      return;
+    }
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => RatingScreen(
+          apiClient: api,
+          bookingId: _booking.bookingId,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openComplaint() async {
+    final api = widget.apiClient;
+    if (api == null) {
+      _showApiContextMessage();
+      return;
+    }
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ComplaintScreen(
+          apiClient: api,
+          bookingId: _booking.bookingId,
+        ),
+      ),
+    );
+  }
+
+  void _showApiContextMessage() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text(
+          'Rating aur complaint ke liye booking history se booking kholein.',
+        ),
+      ),
+    );
   }
 
   @override
@@ -125,6 +172,21 @@ class _BookingStatusScreenState extends State<BookingStatusScreen> {
                   ? const CircularProgressIndicator()
                   : const Text('Booking Cancel Karein'),
             ),
+          if (_booking.status == 'Completed') ...[
+            FilledButton.icon(
+              key: const Key('rate_booking_button'),
+              onPressed: _openRating,
+              icon: const Icon(Icons.star),
+              label: const Text('Rate Karen'),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              key: const Key('complaint_booking_button'),
+              onPressed: _openComplaint,
+              icon: const Icon(Icons.report_problem_outlined),
+              label: const Text('Complaint Karen'),
+            ),
+          ],
           if (widget.controller.errorMessage != null) ...[
             const SizedBox(height: 10),
             Text(
