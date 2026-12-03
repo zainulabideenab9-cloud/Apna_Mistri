@@ -7,6 +7,10 @@ from typing import Any, Callable
 
 from .. import config
 from ..services.auth_service import AuthService
+from ..services.admin_service import AdminService
+from ..services.event_log_service import EventLogService
+from ..services.subscription_service import SubscriptionService
+from ..services.weekly_summary_service import WeeklySummaryService
 from ..services.availability_service import AvailabilityService
 from ..services.booking_service import BookingService
 from ..services.complaint_service import ComplaintService
@@ -31,6 +35,10 @@ class Dispatcher:
         rating_service: RatingService | None = None,
         complaint_service: ComplaintService | None = None,
         broadcaster: EventBroadcaster | None = None,
+        admin_service: AdminService | None = None,
+        subscription_service: SubscriptionService | None = None,
+        event_log_service: EventLogService | None = None,
+        weekly_summary_service: WeeklySummaryService | None = None,
     ) -> None:
         self.auth_service = auth_service or AuthService(config.DB_PATH)
         db_path = getattr(self.auth_service, "db_path", config.DB_PATH)
@@ -46,6 +54,10 @@ class Dispatcher:
         trust_service = TrustService(db_path)
         self.rating_service = rating_service or RatingService(db_path, trust_service)
         self.complaint_service = complaint_service or ComplaintService(db_path, trust_service)
+        self.admin_service = admin_service or AdminService(db_path)
+        self.subscription_service = subscription_service or SubscriptionService(db_path)
+        self.event_log_service = event_log_service or EventLogService(db_path)
+        self.weekly_summary_service = weekly_summary_service or WeeklySummaryService(db_path)
         self._sessions: dict[str, dict[str, Any]] = {}
         self._session_lock = threading.Lock()
         self._handlers: dict[str, Callable[[dict[str, Any], dict[str, Any] | None], Any]] = {
@@ -73,6 +85,21 @@ class Dispatcher:
             "worker.availability.get": self._worker_availability_get,
             "admin.complaints.list": self._admin_complaints_list,
             "admin.complaints.resolve": self._admin_complaints_resolve,
+            "admin.workers.list": self._admin_workers_list,
+            "admin.workers.approve": self._admin_workers_approve,
+            "admin.workers.reject": self._admin_workers_reject,
+            "admin.dashboard.summary": self._admin_dashboard_summary,
+            "admin.areas.upsert": self._admin_areas_upsert,
+            "admin.areas.set_active": self._admin_areas_set_active,
+            "admin.categories.update": self._admin_categories_update,
+            "admin.model.retrain": self._admin_model_retrain,
+            "admin.subscriptions.create": self._admin_subscriptions_create,
+            "admin.subscriptions.update_status": self._admin_subscriptions_update_status,
+            "admin.subscriptions.list": self._admin_subscriptions_list,
+            "worker.subscriptions.list": self._worker_subscriptions_list,
+            "worker.subscriptions.active": self._worker_subscriptions_active,
+            "admin.events.list": self._admin_events_list,
+            "admin.reports.weekly_summary": self._admin_weekly_summary,
         }
 
     @staticmethod
@@ -264,4 +291,80 @@ class Dispatcher:
         return self.complaint_service.resolve_complaint(
             session["user_id"], self._positive_id(payload.get("complaint_id"), "complaint_id"),
             payload.get("decision"), payload.get("resolution_note"),
+        )
+
+
+    def _admin_workers_list(self, payload, session):
+        return self.admin_service.list_workers(
+            session["user_id"], payload.get("verification_status"), payload.get("limit", 50)
+        )
+
+    def _admin_workers_approve(self, payload, session):
+        return self.admin_service.approve_worker(
+            session["user_id"], self._positive_id(payload.get("worker_user_id"), "worker_user_id"),
+            payload.get("reason"),
+        )
+
+    def _admin_workers_reject(self, payload, session):
+        return self.admin_service.reject_worker(
+            session["user_id"], self._positive_id(payload.get("worker_user_id"), "worker_user_id"),
+            payload.get("reason"),
+        )
+
+    def _admin_dashboard_summary(self, payload, session):
+        return self.admin_service.dashboard_summary(session["user_id"])
+
+    def _admin_areas_upsert(self, payload, session):
+        return self.admin_service.upsert_area(
+            session["user_id"], payload.get("area_id"), payload.get("area_name"),
+            payload.get("latitude"), payload.get("longitude"),
+            payload.get("neighbor_area_ids", ""), payload.get("is_active", True),
+        )
+
+    def _admin_areas_set_active(self, payload, session):
+        return self.admin_service.set_area_active(
+            session["user_id"], payload.get("area_id"), payload.get("is_active")
+        )
+
+    def _admin_categories_update(self, payload, session):
+        return self.admin_service.update_category(
+            session["user_id"], payload.get("category_id"),
+            payload.get("category_name"), payload.get("is_active"),
+        )
+
+    def _admin_model_retrain(self, payload, session):
+        return self.admin_service.retrain_price_model(session["user_id"])
+
+    def _admin_subscriptions_create(self, payload, session):
+        return self.subscription_service.create_subscription(
+            session["user_id"], self._positive_id(payload.get("worker_user_id"), "worker_user_id"),
+            payload.get("plan_name"), payload.get("starts_at"), payload.get("expires_at"),
+            payload.get("status", "Active"),
+        )
+
+    def _admin_subscriptions_update_status(self, payload, session):
+        return self.subscription_service.update_subscription_status(
+            session["user_id"], self._positive_id(payload.get("subscription_id"), "subscription_id"),
+            payload.get("status"),
+        )
+
+    def _admin_subscriptions_list(self, payload, session):
+        return self.subscription_service.list_admin_subscriptions(
+            session["user_id"], payload.get("status")
+        )
+
+    def _worker_subscriptions_list(self, payload, session):
+        return self.subscription_service.list_worker_subscriptions(session["user_id"])
+
+    def _worker_subscriptions_active(self, payload, session):
+        return self.subscription_service.get_active_subscription(session["user_id"])
+
+    def _admin_events_list(self, payload, session):
+        return self.event_log_service.list_events(
+            session["user_id"], payload.get("event_type"), payload.get("limit", 50)
+        )
+
+    def _admin_weekly_summary(self, payload, session):
+        return self.weekly_summary_service.weekly_summary(
+            session["user_id"], payload.get("week_start")
         )
