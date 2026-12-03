@@ -1,0 +1,4 @@
+area_id,area_name,latitude,longitude,neighbor_area_ids,is_active
+gulberg,Gulberg,31.5204,74.3587,model_town|garden_town|johar_town|cantt,1
+model_town,Model Town,31.4826,74.3260,gulberg|garden_town|township|faisal_town,1
+garden_town,Garden Town,31.5030,74.3300,gulberg|model_town|faisal_town|johar_town,1

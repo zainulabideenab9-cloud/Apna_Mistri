@@ -1,0 +1,8 @@
+survey_id,category_id,area_id,service_description,quoted_price_pkr,survey_date,source_type,notes
+,electrician,gulberg,Electrical inspection and minor repair,1500,2026-12-03,synthetic_dev,Synthetic development example - replace with reviewed survey data
+,plumber,gulberg,Plumbing inspection and minor repair,1800,2026-12-03,synthetic_dev,Synthetic development example - replace with reviewed survey data
+,ac_technician,gulberg,Air conditioner inspection and service,3500,2026-12-03,synthetic_dev,Synthetic development example - replace with reviewed survey data
+,motor_mechanic,gulberg,Motor and pump repair service,2500,2026-12-03,synthetic_dev,Synthetic development example - replace with reviewed survey data
+,carpenter,gulberg,Carpentry repair service,2200,2026-12-03,synthetic_dev,Synthetic development example - replace with reviewed survey data
+,painter,gulberg,Painting service estimate,2000,2026-12-03,synthetic_dev,Synthetic development example - replace with reviewed survey data
+,general_technician,gulberg,General home maintenance service,1200,2026-12-03,synthetic_dev,Synthetic development example - replace with reviewed survey data
