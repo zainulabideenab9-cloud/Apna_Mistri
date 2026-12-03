@@ -28,10 +28,10 @@ class AppTheme {
         elevation: 0,
         centerTitle: false,
       ),
-      cardTheme: CardTheme(
-        color: Colors.white.withOpacity(0.92),
+      cardTheme: CardThemeData(
+        color: Colors.white.withValues(alpha: 0.92),
         elevation: 1,
-        shadowColor: navy.withOpacity(0.08),
+        shadowColor: navy.withValues(alpha: 0.08),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(22),
         ),
@@ -46,8 +46,8 @@ class AppTheme {
         ),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: teal.withOpacity(0.08),
-        selectedColor: teal.withOpacity(0.16),
+        backgroundColor: teal.withValues(alpha: 0.08),
+        selectedColor: teal.withValues(alpha: 0.16),
         labelStyle: const TextStyle(color: navy, fontWeight: FontWeight.w600),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
