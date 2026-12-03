@@ -1,0 +1,6 @@
+# Copy to key.properties and replace placeholders with your own signing values.
+# Never commit key.properties or a keystore containing signing credentials.
+storePassword=YOUR_STORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=YOUR_KEY_ALIAS
+storeFile=/absolute/path/to/your-upload-keystore.jks
