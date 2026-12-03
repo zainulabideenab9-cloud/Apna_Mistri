@@ -1,6 +1,7 @@
 """Request validation, authentication sessions and application action dispatch."""
 from __future__ import annotations
 
+import logging
 import secrets
 import threading
 from typing import Any, Callable
@@ -20,6 +21,9 @@ from ..services.trust_service import TrustService
 from ..services.worker_search_service import WorkerSearchService
 from .errors import ProtocolError, error_response, success_response
 from .events import EventBroadcaster
+
+
+logger = logging.getLogger(__name__)
 
 
 class Dispatcher:
@@ -132,6 +136,8 @@ class Dispatcher:
         except ProtocolError as exc:
             return error_response(request_id, exc.code, exc.message, status=exc.status)
         except Exception:
+            # Keep exception details in server logs only; never expose them to clients.
+            logger.exception("Unexpected error while dispatching request %r", request_id)
             return error_response(
                 request_id, "INTERNAL_ERROR",
                 "The server could not complete the request.", status=500,
