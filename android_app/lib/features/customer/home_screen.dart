@@ -5,9 +5,11 @@ import '../../shared/theme/app_theme.dart';
 import '../../shared/widgets/app_scaffold.dart';
 import '../auth/auth_controller.dart';
 import 'area_selection_screen.dart';
+import 'booking_controller.dart';
 import 'models.dart';
+import 'worker_results_screen.dart';
 
-/// Customer landing page with backend categories and the current area choice.
+/// Customer home. A category opens worker search after area selection.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
     required this.controller,
@@ -42,7 +44,9 @@ class _HomeScreenState extends State<HomeScreen> {
     });
     try {
       final result = await widget.apiClient.listCategories();
-      if (result is! List) throw const FormatException('Invalid categories response.');
+      if (result is! List) {
+        throw const FormatException('Invalid categories response.');
+      }
       final categories = result
           .whereType<Map>()
           .map((item) => ServiceCategory.fromJson(
@@ -83,6 +87,36 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> _openCategory(ServiceCategory category) async {
+    if (widget.controller.selectedAreaId == null) {
+      await _openAreaPicker();
+    }
+    if (!mounted) return;
+    final areaId = widget.controller.selectedAreaId;
+    if (areaId == null || areaId.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Pehle apna area select karein.')),
+      );
+      return;
+    }
+
+    final bookingController = BookingController(
+      apiClient: widget.apiClient,
+      categoryId: category.categoryId,
+      areaId: areaId,
+    );
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => WorkerResultsScreen(
+          controller: bookingController,
+          categoryId: category.categoryId,
+          categoryName: category.categoryName,
+        ),
+      ),
+    );
+    bookingController.dispose();
   }
 
   @override
@@ -147,7 +181,7 @@ class _HomeScreenState extends State<HomeScreen> {
               if (areaName == null) ...[
                 const SizedBox(height: 4),
                 const Text(
-                  'Please select your area to find nearby service professionals.',
+                  'Service workers dekhne se pehle apna area select karein.',
                   key: Key('area_prompt'),
                   style: TextStyle(color: AppTheme.muted),
                 ),
@@ -209,26 +243,31 @@ class _HomeScreenState extends State<HomeScreen> {
                   itemBuilder: (context, index) {
                     final category = _categories[index];
                     return Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(14),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              _categoryIcon(category.categoryId),
-                              color: AppTheme.teal,
-                              size: 29,
-                            ),
-                            const SizedBox(height: 9),
-                            Text(
-                              category.categoryName,
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                color: AppTheme.navy,
-                                fontWeight: FontWeight.w700,
+                      child: InkWell(
+                        key: Key('category_${category.categoryId}'),
+                        borderRadius: BorderRadius.circular(22),
+                        onTap: () => _openCategory(category),
+                        child: Padding(
+                          padding: const EdgeInsets.all(14),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                _categoryIcon(category.categoryId),
+                                color: AppTheme.teal,
+                                size: 29,
                               ),
-                            ),
-                          ],
+                              const SizedBox(height: 9),
+                              Text(
+                                category.categoryName,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  color: AppTheme.navy,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     );
