@@ -1,5 +1,4 @@
 """Application configuration for the Apna Mistri TCP backend."""
-
 from __future__ import annotations
 
 import os
@@ -29,3 +28,11 @@ if not 1 <= PORT <= 65535:
 
 if MAX_MESSAGE_BYTES < 1024:
     raise ValueError("APNA_MISTRI_MAX_MESSAGE_BYTES must be at least 1024.")
+
+MODELS_DIR = DATA_DIR / "models"
+PRICE_MODEL_PATH = Path(
+    os.environ.get(
+        "APNA_MISTRI_PRICE_MODEL_PATH",
+        str(MODELS_DIR / "price_model.pkl"),
+    )
+).expanduser()

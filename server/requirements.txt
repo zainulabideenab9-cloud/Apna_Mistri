@@ -1,3 +1,4 @@
-# Runtime implementation uses Python standard-library modules only.
-# pytest is used for the included automated tests.
+# Test runner for the backend's isolated unit and integration tests.
 pytest>=8.0,<9.0
+# Random-forest regression model used for indicative service-price estimates.
+scikit-learn>=1.5,<2.0

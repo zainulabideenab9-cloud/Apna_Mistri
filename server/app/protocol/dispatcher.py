@@ -8,6 +8,8 @@ from typing import Any, Callable
 
 from .. import config
 from ..services.auth_service import AuthService
+from ..services.pricing_service import PricingService
+from ..services.worker_search_service import WorkerSearchService
 from .errors import ProtocolError, error_response, success_response
 
 
@@ -18,8 +20,16 @@ class Dispatcher:
     A server restart invalidates all issued tokens.
     """
 
-    def __init__(self, auth_service: AuthService | None = None) -> None:
+    def __init__(
+        self,
+        auth_service: AuthService | None = None,
+        worker_search_service: WorkerSearchService | None = None,
+        pricing_service: PricingService | None = None,
+    ) -> None:
         self.auth_service = auth_service or AuthService(config.DB_PATH)
+        db_path = getattr(self.auth_service, "db_path", config.DB_PATH)
+        self.worker_search_service = worker_search_service or WorkerSearchService(db_path)
+        self.pricing_service = pricing_service or PricingService(db_path)
         self._sessions: dict[str, dict[str, Any]] = {}
         self._session_lock = threading.Lock()
         self._handlers: dict[str, Callable[[dict[str, Any], dict[str, Any] | None], Any]] = {
@@ -29,6 +39,8 @@ class Dispatcher:
             "auth.logout": self._logout,
             "areas.list": self._areas_list,
             "categories.list": self._categories_list,
+            "customer.workers.search": self._workers_search,
+            "customer.pricing.estimate": self._pricing_estimate,
         }
 
     @staticmethod
@@ -153,3 +165,16 @@ class Dispatcher:
 
     def _categories_list(self, payload: dict[str, Any], session: dict[str, Any] | None) -> list[dict]:
         return self.auth_service.list_categories()
+
+    def _workers_search(self, payload: dict[str, Any], session: dict[str, Any] | None) -> dict:
+        return {"workers": self.worker_search_service.search_workers(
+            category_id=payload.get("category_id"),
+            area_id=payload.get("area_id"),
+            limit=payload.get("limit", 20),
+        )}
+
+    def _pricing_estimate(self, payload: dict[str, Any], session: dict[str, Any] | None) -> dict:
+        return self.pricing_service.estimate(
+            category_id=payload.get("category_id"),
+            area_id=payload.get("area_id"),
+        )
