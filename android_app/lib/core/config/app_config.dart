@@ -7,8 +7,8 @@ class AppConfig {
     this.connectTimeout = const Duration(seconds: 10),
   });
 
-  /// Android emulator loopback address for the development host machine.
-  static const String defaultHost = '10.0.2.2';
+  /// Oracle production host for the Apna Mistri backend.
+  static const String defaultHost = '132.226.191.137';
   static const int defaultPort = 5050;
 
   final String host;
