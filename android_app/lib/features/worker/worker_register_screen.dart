@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../core/config/app_config.dart';
 import '../../core/network/api_client.dart';
+import '../../core/network/tcp_client.dart';
 import '../customer/models.dart';
 import '../../shared/theme/app_theme.dart';
 import '../../shared/widgets/app_scaffold.dart';
@@ -58,9 +60,12 @@ class _WorkerRegisterScreenState extends State<WorkerRegisterScreen> {
       _optionsError = null;
     });
     try {
-      final categoriesResult =
-          await widget.controller.apiClient.listCategories();
-      final areasResult = await widget.controller.apiClient.listAreas();
+      final areasResult = await _loadWithFreshClient(
+        (client) => client.listAreas(),
+      );
+      final categoriesResult = await _loadWithFreshClient(
+        (client) => client.listCategories(),
+      );
       final categories = _parseList<ServiceCategory>(
         categoriesResult,
         ServiceCategory.fromJson,
@@ -83,12 +88,24 @@ class _WorkerRegisterScreenState extends State<WorkerRegisterScreen> {
         _optionsError = error.message;
         _loadingOptions = false;
       });
-    } catch (_) {
+    } catch (error) {
       if (!mounted) return;
       setState(() {
-        _optionsError = 'Category aur area load nahi ho sake.';
+        _optionsError =
+            'Category aur area load nahi ho sake. (${error.runtimeType})';
         _loadingOptions = false;
       });
+    }
+  }
+
+  Future<Object?> _loadWithFreshClient(
+    Future<Object?> Function(ApiClient client) load,
+  ) async {
+    final client = ApiClient(TcpClient(const AppConfig()));
+    try {
+      return await load(client);
+    } finally {
+      await client.close();
     }
   }
 
