@@ -213,7 +213,7 @@ class AuthService:
         with get_connection(self.db_path) as connection:
             rows = connection.execute(
                 """
-                SELECT area_id, area_name, latitude, longitude, neighbor_area_ids
+                SELECT area_id, area_name, latitude, longitude, neighbor_area_ids, is_active
                 FROM areas WHERE is_active = 1 ORDER BY area_name
                 """
             ).fetchall()
@@ -223,7 +223,7 @@ class AuthService:
         with get_connection(self.db_path) as connection:
             rows = connection.execute(
                 """
-                SELECT category_id, category_name
+                SELECT category_id, category_name, is_active
                 FROM job_categories WHERE is_active = 1 ORDER BY category_name
                 """
             ).fetchall()
