@@ -58,16 +58,15 @@ class _WorkerRegisterScreenState extends State<WorkerRegisterScreen> {
       _optionsError = null;
     });
     try {
-      final results = await Future.wait([
-        widget.controller.apiClient.listCategories(),
-        widget.controller.apiClient.listAreas(),
-      ]);
+      final categoriesResult =
+          await widget.controller.apiClient.listCategories();
+      final areasResult = await widget.controller.apiClient.listAreas();
       final categories = _parseList<ServiceCategory>(
-        results[0],
+        categoriesResult,
         ServiceCategory.fromJson,
       ).where((item) => item.isActive).toList();
       final areas = _parseList<ServiceArea>(
-        results[1],
+        areasResult,
         ServiceArea.fromJson,
       ).where((item) => item.isActive).toList();
       if (!mounted) return;

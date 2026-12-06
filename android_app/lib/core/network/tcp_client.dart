@@ -34,6 +34,7 @@ class TcpClient implements RequestTransport {
   final NdjsonDecoder _decoder = NdjsonDecoder();
   bool _closed = false;
   int _nextRequestId = 0;
+  Future<void> _sendChain = Future<void>.value();
 
   @override
   Stream<Map<String, Object?>> get events => _events.stream;
@@ -81,6 +82,15 @@ class TcpClient implements RequestTransport {
 
   @override
   Future<Map<String, Object?>> send(
+    Map<String, Object?> request, {
+    Duration? timeout,
+  }) {
+    final result = _sendChain.then((_) => _sendNow(request, timeout: timeout));
+    _sendChain = result.then<void>((_) {}, onError: (_) {});
+    return result;
+  }
+
+  Future<Map<String, Object?>> _sendNow(
     Map<String, Object?> request, {
     Duration? timeout,
   }) async {
