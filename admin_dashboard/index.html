@@ -3,117 +3,117 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Apna Mistri | Admin Dashboard</title>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0a3d2b">
+  <title>Sign in | Apna Mistri Admin</title>
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand-mark">AM</div>
-    <div>
-      <p class="eyebrow">APNA MISTRI</p>
-      <h1>Admin Dashboard</h1>
+  <template id="brand">
+    <div class="brand">
+      <span class="logo" data-icon="home"></span>
+      <div><strong>Apna Mistri <em>Admin</em></strong><span>Work Today · Grow Tomorrow</span></div>
     </div>
-    <button id="logoutButton" class="button button-quiet hidden" type="button">Log out</button>
-  </header>
+  </template>
 
-  <main class="page-shell">
-    <section id="loginPanel" class="panel login-panel">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">SECURE ADMIN ACCESS</p>
-          <h2>Sign in</h2>
-          <p class="muted">Use an administrator account to manage the platform.</p>
-        </div>
+  <main id="loginPanel">
+    <div class="login-card">
+      <div class="cover">
+        <div class="brand-slot"></div>
+        <svg class="skyline" viewBox="0 0 420 362" aria-hidden="true">
+          <defs>
+            <g id="tower">
+              <path fill="#0b493b" d="M-11 0h22L6-107H-6zM-7-114H7v-14Q0-141-7-128z"/>
+              <path d="M0-133v-11M-10-111h20M-12-74h24M-13-39h26" stroke="#e4b24c" stroke-width="2"/>
+              <path d="M0-124v6M-3-68v18M3-68v18M-3-33v18M3-33v18" stroke="#549682" stroke-width="2"/>
+            </g>
+            <g id="dome">
+              <path fill="#0b493b" d="M-28 0v-12Q-48-41 0-64Q48-41 28-12V0Z"/>
+              <path d="M0-63v-12M-27-11h54" stroke="#e9b651" stroke-width="2"/>
+              <path d="M-21-18Q-32-40 0-63Q-13-44-10-18" fill="#226954"/>
+            </g>
+            <path id="arch" d="M0 0v-16q0-6 5-9q5 3 5 9V0Z"/>
+            <g id="windows" fill="#e7b755"><use href="#arch"/><use href="#arch" x="16"/><use href="#arch" x="32"/></g>
+          </defs>
+          <circle cx="239" cy="269" r="203" fill="none" stroke="#34705d"/>
+          <circle cx="239" cy="269" r="164" fill="#12533f"/>
+          <circle cx="302" cy="138" r="39" fill="#eab84f"/>
+          <path stroke="#619b80" stroke-linecap="round" stroke-width="2" d="M47 145h60m-23-9h47m87 9h53m57 13h74M6 206h73m155 0h73"/>
+          <path stroke="#e2be71" stroke-width="1.6" d="M229 40v10m-5-5h10M56 72v8m-4-4h8m290-38v8m-4-4h8M104 182v8m-4-4h8"/>
+          <path fill="#236750" d="M0 231h19v-22h19v17h22v-53h12v55h13v-18h25v20h16v-45h33v60h44v-35h20v42h27v-67h29v30h19v-11h16v22h23v-41h20v22h6v-33h14v45h17v-90h18v213H0Z"/>
+          <g transform="translate(135 0)">
+            <path fill="#8db99a" d="M-39 295Q-9 219-6 112H6Q9 219 39 295Z"/>
+            <path fill="#448a71" d="M0 112v176h31Q9 215 4 112Z"/>
+            <path d="M0 46v49M-9 103H9m-20 8h22m-25 21h30m-31 8h32m-37 70h42m-47 12h52m-61 44h70" stroke="#e9b651" stroke-width="3"/>
+            <path d="M0 76l-6 21H6ZM-10 105H10L6 132H-6ZM-17 140H17L9 156H-9ZM-26 223H26L20 237H-20ZM-37 267H37L31 281H-31Z" fill="#135440"/>
+            <path d="M-5 159l-6 49m16-49 6 49M0 159v49" stroke="#0c4838" stroke-width="3"/>
+          </g>
+          <use href="#tower" transform="translate(39 312) scale(1.25)"/>
+          <use href="#tower" transform="translate(204 300) scale(.83)"/>
+          <use href="#tower" transform="translate(382 300) scale(1.08)"/>
+          <use href="#dome" transform="translate(244 260) scale(.72)"/>
+          <use href="#dome" transform="translate(343 260) scale(.72)"/>
+          <use href="#dome" transform="translate(294 246) scale(1.04)"/>
+          <path fill="#0b493b" d="M0 271h75v11h111v-25h79v-13h58v13h97v105H0Z"/>
+          <path stroke="#699c7d" stroke-width="3" d="M0 277h74m0 10h106m34-23h46m9-14h50m10 14h41m25 0h35"/>
+          <use href="#windows" transform="translate(218 299)"/><use href="#windows" transform="translate(328 299)"/>
+          <use href="#arch" transform="translate(278 324) scale(3.2 2.6)" fill="#326e55"/>
+          <path d="M0 310Q66 280 140 310T304 314T420 299V362H0Z" fill="#07392e"/>
+          <path d="M0 335Q120 303 223 334T420 321V362H0Z" fill="#062f27"/>
+        </svg>
       </div>
-      <form id="loginForm" class="form-grid">
-        <label>Phone number
-          <input id="phoneInput" name="phone" autocomplete="username" required>
-        </label>
-        <label>Password
-          <input id="passwordInput" name="password" type="password" autocomplete="current-password" required>
-        </label>
-        <button class="button button-primary" type="submit">Sign in as administrator</button>
-        <p id="loginMessage" class="message" role="status"></p>
+      <form id="loginForm" method="post">
+        <h1>Admin sign in</h1>
+        <p>Use your administrator account to continue.</p>
+        <label for="phoneInput">Phone number</label>
+        <div class="field"><i data-icon="phone"></i><input id="phoneInput" type="tel" autocomplete="username" required></div>
+        <label for="passwordInput">Password</label>
+        <div class="field"><i data-icon="lock"></i><input id="passwordInput" type="password" autocomplete="current-password" required>
+          <button type="button" id="reveal" aria-label="Show password" data-icon="eye"></button>
+        </div>
+        <button class="primary" id="signIn">Sign in <i data-icon="arrow"></i></button>
+        <p id="loginMessage" role="status"></p>
+        <noscript>Enable JavaScript to sign in to Apna Mistri.</noscript>
       </form>
-    </section>
-
-    <section id="dashboardPanel" class="hidden">
-      <div class="welcome-row">
-        <div>
-          <p class="eyebrow">OVERVIEW</p>
-          <h2>Platform activity</h2>
-          <p class="muted">Review worker verification, complaints and weekly activity.</p>
-        </div>
-        <button id="refreshButton" class="button button-secondary" type="button">Refresh dashboard</button>
-      </div>
-
-      <section class="summary-grid" id="summaryCards" aria-live="polite">
-        <article class="summary-card"><span>Dashboard</span><strong>Loading…</strong></article>
-      </section>
-
-      <section class="panel">
-        <div class="section-heading">
-          <div><p class="eyebrow">WORKER VERIFICATION</p><h2>Workers</h2></div>
-          <label class="inline-filter">Status
-            <select id="workerStatusFilter">
-              <option value="">All</option>
-              <option>Pending</option>
-              <option>Approved</option>
-              <option>Rejected</option>
-            </select>
-          </label>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Worker</th><th>Category</th><th>Area</th><th>CNIC</th><th>Status</th><th>Trust</th><th>Action</th></tr></thead>
-            <tbody id="workersBody"><tr><td colspan="7">Sign in to load workers.</td></tr></tbody>
-          </table>
-        </div>
-        <p id="workersMessage" class="message"></p>
-      </section>
-
-      <section class="panel">
-        <div class="section-heading">
-          <div><p class="eyebrow">CUSTOMER SUPPORT</p><h2>Complaints</h2></div>
-          <label class="inline-filter">Status
-            <select id="complaintStatusFilter">
-              <option value="">All</option><option>Open</option><option>UnderReview</option><option>Resolved</option>
-            </select>
-          </label>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Complaint</th><th>Booking</th><th>Description</th><th>Status</th><th>Resolve</th></tr></thead>
-            <tbody id="complaintsBody"><tr><td colspan="5">No complaints loaded.</td></tr></tbody>
-          </table>
-        </div>
-        <p id="complaintsMessage" class="message"></p>
-      </section>
-
-      <section class="two-column">
-        <section class="panel">
-          <div class="section-heading"><div><p class="eyebrow">REPORTING</p><h2>Weekly summary</h2></div></div>
-          <button id="weeklyButton" class="button button-secondary" type="button">Load weekly summary</button>
-          <pre id="weeklyOutput" class="json-output">No report loaded.</pre>
-        </section>
-        <section class="panel">
-          <div class="section-heading"><div><p class="eyebrow">PRICING MODEL</p><h2>Retrain model</h2></div></div>
-          <p class="muted">Runs the backend model-training action. The backend decides whether enough eligible survey data is available.</p>
-          <button id="retrainButton" class="button button-primary" type="button">Retrain price model</button>
-          <p id="retrainMessage" class="message"></p>
-        </section>
-      </section>
-
-      <section class="panel">
-        <div class="section-heading"><div><p class="eyebrow">AUDIT TRAIL</p><h2>Recent events</h2></div>
-          <button id="eventsButton" class="button button-secondary" type="button">Load events</button>
-        </div>
-        <pre id="eventsOutput" class="json-output">No events loaded.</pre>
-      </section>
-      <p id="globalMessage" class="message" role="status"></p>
-    </section>
+    </div>
   </main>
-  <footer>Apna Mistri · Local administrator interface</footer>
+
+  <div id="dashboardPanel" hidden>
+    <div id="scrim" hidden></div>
+    <aside id="sidebar" aria-label="Administrator menu">
+      <div class="brand-slot"></div>
+      <nav id="navigation" aria-label="Dashboard sections"></nav>
+      <div class="account">
+        <div class="admin-card">
+          <div class="avatar" aria-hidden="true">AU</div>
+          <div><b id="adminName">Admin User</b><span>Super Admin</span></div>
+        </div>
+        <button type="button" id="logoutButton"><i data-icon="logout"></i>Logout</button>
+      </div>
+    </aside>
+    <main id="workspace">
+      <header>
+        <button id="menuButton" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false" data-icon="menu"></button>
+        <div class="title">
+          <h1 tabindex="-1" id="title"></h1>
+          <p id="subtitle"></p>
+        </div>
+        <div id="updated"></div>
+        <button id="refreshButton" class="primary" aria-label="Refresh dashboard"><i data-icon="refresh"></i><span>Refresh</span></button>
+      </header>
+      <div id="notice" role="status"></div>
+      <div id="content"></div>
+    </main>
+  </div>
+  <dialog id="confirm" aria-labelledby="dialogTitle">
+    <form id="actionForm">
+      <h2 id="dialogTitle"></h2>
+      <p id="dialogDetail"></p>
+      <div id="inputs"></div>
+      <p id="actionError" role="alert"></p>
+      <div class="actions"><button type="button" class="secondary" id="cancel">Cancel</button><button id="submitAction"></button></div>
+    </form>
+  </dialog>
 </body>
 </html>
